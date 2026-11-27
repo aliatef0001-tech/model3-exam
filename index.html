@@ -7,19 +7,19 @@
 body{margin:0;background:#f4f1e6;font-family:Georgia,'Times New Roman',serif;color:#111;line-height:1.45}
 .wrap{max-width:820px;margin:0 auto;padding:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.badge{background:#ffeb00;border:2px solid #111;border-radius:8px;padding:6px 12px;font-weight:bold;font-family:Arial,sans-serif}
-.title{background:#ffeb00;border-radius:40px;text-align:center;font-size:26px;padding:12px;margin:10px 0}
+.badge{background:#cfe8ff;color:#0b2a4a;border:2px solid #111;border-radius:8px;padding:6px 12px;font-weight:bold;font-family:Arial,sans-serif}
+.title{background:linear-gradient(90deg,#bfe3ff,#d9ccff,#ffd1e3);color:#1b1b4b;border-radius:40px;text-align:center;font-size:26px;padding:12px;margin:10px 0}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0}
-.model{background:#ffeb00;border-radius:30px;padding:6px 24px;font-weight:bold}
+.model{background:#c9f2d9;color:#0b3d22;border-radius:30px;padding:6px 24px;font-weight:bold}
 .total{border:2px solid #888;border-radius:12px;padding:4px 22px;font-size:28px;font-weight:bold;background:#fff}
 .name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;font-weight:bold}
 .name input{flex:1;min-width:180px;font-size:17px;padding:8px;border:2px solid #111;border-radius:8px}
-h2{background:#ffeb00;border-left:8px solid #111;margin:22px 0 10px;padding:8px 12px;font-family:Arial,sans-serif;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+h2{background:#cfe8ff;color:#111;border-left:8px solid #111;margin:22px 0 10px;padding:8px 12px;font-family:Arial,sans-serif;font-size:16px;display:flex;justify-content:space-between;gap:8px}
 h2 small{background:#fff;border-radius:6px;padding:1px 8px;font-weight:normal;white-space:nowrap}
 .q{background:#fff;border-radius:10px;padding:12px;margin:10px 0;border:2px solid transparent}
 .q p{margin:0 0 8px;font-weight:bold;font-family:Arial,sans-serif;font-size:16px}
 .q label{display:block;padding:7px 8px;margin:3px 0;border-radius:8px;border:1px solid #ddd;cursor:pointer}
-.q label:hover{background:#fffbd0}
+.q label:hover{background:#e8f1ff}
 .q input[type=radio]{margin-right:8px;transform:scale(1.2)}
 .q input[type=text]{width:100%;font-size:17px;padding:8px;border:2px solid #999;border-radius:8px}
 textarea{width:100%;font-size:16px;padding:8px;border:2px solid #999;border-radius:8px;font-family:inherit}
@@ -28,12 +28,12 @@ textarea{width:100%;font-size:16px;padding:8px;border:2px solid #999;border-radi
 .ok{border-color:#1a9a3a;background:#effbf1}.bad{border-color:#d12;background:#fff0f0}.man{border-color:#2a5bd7;background:#f0f4ff}
 .fb{font-family:Arial,sans-serif;font-size:14px;margin-top:8px;padding:8px;border-radius:8px;background:#f6f6f6}
 .fb b.g{color:#1a9a3a}.fb b.r{color:#d12}
-button{font-family:Arial,sans-serif;font-size:19px;font-weight:bold;border:2px solid #111;border-radius:12px;padding:13px 24px;cursor:pointer;background:#ffeb00}
+button{font-family:Arial,sans-serif;font-size:19px;font-weight:bold;border:2px solid #111;border-radius:12px;padding:13px 24px;cursor:pointer;background:#2b6fe0;color:#fff;border-color:#173f87}
 button.wa{background:#25d366;color:#fff;border-color:#128c7e;display:block;margin:10px auto;text-decoration:none}
 a.wa{display:block;text-align:center;background:#25d366;color:#fff;font-family:Arial,sans-serif;font-size:19px;font-weight:bold;border-radius:12px;padding:14px;text-decoration:none;margin:10px 0}
 #result{display:none;background:#fff;border:3px solid #111;border-radius:14px;padding:16px;margin:16px 0;font-family:Arial,sans-serif;text-align:center}
 #result .big{font-size:40px;font-weight:bold}
-.note{font-family:Arial,sans-serif;font-size:14px;background:#fff8c4;border-radius:8px;padding:8px;margin:8px 0}
+.note{font-family:Arial,sans-serif;font-size:14px;background:#e6f3ff;border:1px solid #9cc7f0;border-radius:8px;padding:8px;margin:8px 0}
 .center{text-align:center}
 </style></head><body><div class="wrap">
 <div class="top"><div class="badge">Mr / Ali Atef</div><div class="badge">2nd Secondary - Baccalaureate</div></div>
@@ -175,4 +175,8 @@ function grade(){
   '<a class="wa" href="'+url+'" target="_blank" rel="noopener">Send my result to Mr Ali on WhatsApp</a><div style="font-size:13px">WhatsApp opens with your name and score already written. Press Send.</div>';
  r.scrollIntoView({behavior:"smooth"});
 }
-</script></body></html>
+</script><script>
+(function(){var C=["#bfe3ff","#c9f2d9","#ffd9bd","#e0d4ff","#ffcfe2","#b9ede8","#e3f2b5"];var i=0;
+document.querySelectorAll("h2").forEach(function(h){h.style.background=C[i%C.length];i++;});})();
+</script>
+</body></html>
