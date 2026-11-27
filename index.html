@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test on Units 3-4 - Model 3 - Mr / Ali Atef</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e6;font-family:Georgia,'Times New Roman',serif;color:#111;line-height:1.45}
+.wrap{max-width:820px;margin:0 auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.badge{background:#ffeb00;border:2px solid #111;border-radius:8px;padding:6px 12px;font-weight:bold;font-family:Arial,sans-serif}
+.title{background:#ffeb00;border-radius:40px;text-align:center;font-size:26px;padding:12px;margin:10px 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0}
+.model{background:#ffeb00;border-radius:30px;padding:6px 24px;font-weight:bold}
+.total{border:2px solid #888;border-radius:12px;padding:4px 22px;font-size:28px;font-weight:bold;background:#fff}
+.name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;font-weight:bold}
+.name input{flex:1;min-width:180px;font-size:17px;padding:8px;border:2px solid #111;border-radius:8px}
+h2{background:#ffeb00;border-left:8px solid #111;margin:22px 0 10px;padding:8px 12px;font-family:Arial,sans-serif;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+h2 small{background:#fff;border-radius:6px;padding:1px 8px;font-weight:normal;white-space:nowrap}
+.q{background:#fff;border-radius:10px;padding:12px;margin:10px 0;border:2px solid transparent}
+.q p{margin:0 0 8px;font-weight:bold;font-family:Arial,sans-serif;font-size:16px}
+.q label{display:block;padding:7px 8px;margin:3px 0;border-radius:8px;border:1px solid #ddd;cursor:pointer}
+.q label:hover{background:#fffbd0}
+.q input[type=radio]{margin-right:8px;transform:scale(1.2)}
+.q input[type=text]{width:100%;font-size:17px;padding:8px;border:2px solid #999;border-radius:8px}
+textarea{width:100%;font-size:16px;padding:8px;border:2px solid #999;border-radius:8px;font-family:inherit}
+.passage{background:#fff;border-radius:10px;padding:12px;margin:10px 0}
+.ar{direction:rtl;text-align:right;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:18px;background:#fff;border-radius:10px;padding:12px;margin:10px 0}
+.ok{border-color:#1a9a3a;background:#effbf1}.bad{border-color:#d12;background:#fff0f0}.man{border-color:#2a5bd7;background:#f0f4ff}
+.fb{font-family:Arial,sans-serif;font-size:14px;margin-top:8px;padding:8px;border-radius:8px;background:#f6f6f6}
+.fb b.g{color:#1a9a3a}.fb b.r{color:#d12}
+button{font-family:Arial,sans-serif;font-size:19px;font-weight:bold;border:2px solid #111;border-radius:12px;padding:13px 24px;cursor:pointer;background:#ffeb00}
+button.wa{background:#25d366;color:#fff;border-color:#128c7e;display:block;margin:10px auto;text-decoration:none}
+a.wa{display:block;text-align:center;background:#25d366;color:#fff;font-family:Arial,sans-serif;font-size:19px;font-weight:bold;border-radius:12px;padding:14px;text-decoration:none;margin:10px 0}
+#result{display:none;background:#fff;border:3px solid #111;border-radius:14px;padding:16px;margin:16px 0;font-family:Arial,sans-serif;text-align:center}
+#result .big{font-size:40px;font-weight:bold}
+.note{font-family:Arial,sans-serif;font-size:14px;background:#fff8c4;border-radius:8px;padding:8px;margin:8px 0}
+.center{text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><div class="badge">Mr / Ali Atef</div><div class="badge">2nd Secondary - Baccalaureate</div></div>
+<div class="title">TEST ON UNITS (3-4)</div>
+<div class="center" style="font-size:20px;font-weight:bold;font-family:Arial,sans-serif">Mr / Ali Atef</div>
+<div class="meta"><div class="model">MODEL 3</div><div class="total">100</div></div>
+<div class="name"><label for="sname">NAME:</label><input id="sname" placeholder="Write your full name here" autocomplete="name"></div>
+<div class="note">The computer marks the multiple-choice, true/false and short-answer questions (<b>64 marks</b>). The written questions (<b>36 marks</b>) are marked by Mr Ali: after you press <b>Check my answers</b> you will see the model answers to compare with yours.</div>
+<div id="exam"></div>
+<div class="center"><button id="check" onclick="grade()">Check my answers</button></div>
+<div id="result"></div>
+</div>
+<script>
+var PHONE="201557720775";
+var AUTO_TOTAL=64, MAN_TOTAL=36;
+var P1=[
+["The king's achievements were ...... on a stone tablet.",["withdrawn","inscribed","disrupted","consumed"],1],
+["Workers carried out the careful ...... of the old wooden doors.",["restoration","comparison","distribution","investment"],0],
+["Special glass helps with the ...... of ancient manuscripts.",["advertising","preservation","stimulation","competition"],1],
+["A ...... guide can explain an exhibition in three languages.",["multilingual","sedentary","intermittent","perishable"],0],
+["Adding ramps improves museum ...... for wheelchair users.",["celebrity","accessibility","intensity","surplus"],1],
+["Buying unnecessary products for status is linked to ...... .",["conservation","consumerism","archaeology","recovery"],1],
+["Her repeated purchases showed strong ...... to one label.",["mental focus","brand loyalty","scientific bias","social isolation"],1],
+["The bright discount persuaded him to make an ...... purchase.",["authentic","impulse","essential","chronological"],1],
+["The canteen counted edible food thrown away as ...... .",["food waste","energy storage","historical evidence","mental pressure"],0],
+["The shop made a ...... claim that the product had no environmental impact.",["misleading","fragile","cautious","rural"],0],
+["Never ...... the museum seen so many visitors before it closed in 2010.",["has","had","did","was"],1],
+["Only after reading the receipt ...... she notice the extra charge.",["she did","did","has","does"],1],
+["Despite ...... carefully, Omar bought the wrong size.",["to check","he checked","checking","checked"],2],
+["Although the advertisement ...... convincing, its claims were false.",["looking","looked","despite","look"],1],
+["...... by expert conservators, the mural can be displayed safely.",["Restoring","Restored","To restore","Restore"],1],
+["The family reduced waste ...... planning smaller meals.",["because","although","by","despite"],2],
+["Not until the guide explained the label ...... the visitors understand.",["did","had","were","have"],0],
+["The receipt ...... I kept proved that I had paid for the item.",["who","whose","where","which"],3],
+["Which sentence is grammatically correct?",["Despite the rain, we visited the site.","Despite it rained, we visited the site.","Despite of the rain, we visited the site.","Despite raining, the site we visited."],0],
+["Which sentence is grammatically correct?",["Rarely people read the full label.","Rarely do people read the full label.","Rarely people do read the full label.","Rarely have people readed the label."],1]];
+var P2=[
+["easy to break because of age or dryness",["brittle"]],
+["history of an object's origin or ownership",["provenance"]],
+["make sure something is true",["verify"]],
+["an amount taken off the original price",["discount"]],
+["giving a false impression",["misleading"]],
+["a purchase made without planning",["impulse purchase","impulse purchases"]]];
+var P4A=[
+["Why did some historians oppose the proposal?",["They feared adverts would distract from history.","They disliked all local crafts.","The museum was closing permanently.","They wanted to remove object labels."],0],
+["What does \"reassessment\" suggest?",["An unchanged opinion","A review using new evidence","A paid advertisement","A historical discovery"],1],
+["What did the experiment demonstrate?",["All branded souvenirs were fake.","Visitors ignored every brand.","Brand names could affect first impressions.","Only expensive objects were authentic."],2],
+["Which decision did the director make?",["Reject every kind of funding.","Remove the historical exhibits.","Accept money without conditions.","Permit limited support without display adverts."],3]];
+var P4B=[
+["Evaluate the director's compromise between accepting funds and protecting historical displays.",
+ "Judgment: It was a wise and balanced compromise.\nReason: It gave the museum funding while protecting the historical displays.\nEvidence: The museum accepted limited funding but refused advertisements beside historical displays."],
+["Analyse how the students' experiment challenged assumptions about brand names and authenticity.",
+ "Judgment: The experiment showed that brand names can mislead people about authenticity.\nReason: Many visitors first trusted branded or expensive souvenirs more than local ones.\nEvidence: After learning the objects' provenance, many changed their minds."]];
+var P4C=[
+["The survey showed that visitors always preferred unbranded items.",1,"Several visitors admitted that the brand influenced their first judgment, so they did not always prefer unbranded items."],
+["The museum published reasons for its funding decision.",0,"The passage says that the museum published the reasons for its choice."]];
+var P5A_EN="Responsible buyers should examine evidence rather than rely on attractive advertising or familiar brand names. Similarly, museums have a duty to protect the authenticity of historical objects and explain their origin without allowing commercial interests to distort the facts.";
+var P5A_AR="يجب على المشترين المسؤولين أن يفحصوا الأدلة بدلاً من الاعتماد على الإعلانات الجذابة أو الأسماء التجارية المألوفة. وبالمثل، يقع على عاتق المتاحف واجب حماية أصالة القطع التاريخية وشرح أصلها دون السماح للمصالح التجارية بتشويه الحقائق.";
+var P5B_AR="يساعد التحقق من مصدر المنتجات ومقارنة الأسعار على الحد من الشراء الاندفاعي. وبالمثل، يجب على المتاحف تقديم معلومات دقيقة عن القطع الأثرية حتى لا تتأثر قيمة التراث برسائل تسويقية مضللة.";
+var P5B=["Checking product origins and comparing prices reduces impulse buying. Museums must also provide accurate information about artifacts so that misleading marketing does not distort the value of heritage.","Shoppers must never compare prices or examine product origins.","Only famous brands can make historical objects valuable.","Advertising always guarantees the authenticity of historical artifacts."];
+var P6=[
+["The guide made a detailed ...... of the stone inscription. (describe)",["description"]],
+["False advertising may ...... consumers about a product. (misleading)",["mislead"]],
+["Careful storage helps with the ...... of historical objects. (preserve)",["preservation"]],
+["The advertisement relied on emotional ...... rather than facts. (persuade)",["persuasion"]]];
+var P7=[
+["Evaluate Challenger's decision to keep the exact destination secret from the expedition team.","Challenger's decision was partly wise because it protected the expedition from interference and kept the mission secret. However, it was also risky because the team had to trust him without full information."],
+["Analyse how Gomez's betrayal changed the explorers' situation after they reached the plateau.","Gomez's betrayal made the explorers' situation much worse because he destroyed the bridge after they reached the plateau. This trapped them there and forced them to face danger in isolation."],
+["Evaluate Zambo's loyalty after the bridge was destroyed. Why was his response important?","Zambo showed great loyalty because he stayed to help instead of abandoning the explorers. His response was important because he remained their link to the outside world and gave them hope and support."]];
+var P8_TASK="Write a discursive essay (150-180 words) discussing whether museums should accept sponsorship from commercial brands. Present benefits and risks, consider both sides fairly and reach a reasoned conclusion.";
+var P8_MODEL="Museums often need money, so commercial sponsorship can look attractive. On the one hand, sponsors can pay for new exhibitions, better access and conservation work that public budgets may not cover. This can bring more visitors and make heritage available to everyone. In addition, partnerships with companies can provide modern technology and expertise.\n\nOn the other hand, there are real risks. Advertising beside historical objects may distract visitors and make the museum seem less trustworthy. Moreover, a sponsor might pressure the museum to present information in a way that helps its own image, and this could distort the facts.\n\nIn my opinion, museums should accept sponsorship, but only with clear limits. The sponsor should never control the content, and no advertisements should appear beside historical displays. The museum should also publish the reasons for its decision. In this way, funding can support heritage without damaging its authenticity.";
+// (the essay model above is a suggested answer written for this exam)
+
+var L="ABCD", H=[], html="";
+function sec(t,m){return '<h2><span>'+t+'</span><small>'+m+'</small></h2>'}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function mcq(id,n,q,opts){var s='<div class="q" id="'+id+'"><p>'+n+'. '+esc(q)+'</p>';
+ for(var i=0;i<opts.length;i++)s+='<label><input type="radio" name="'+id+'" value="'+i+'">'+L[i]+'. '+esc(opts[i])+'</label>';
+ return s+'<div class="fb" style="display:none"></div></div>'}
+function sa(id,n,q){return '<div class="q" id="'+id+'"><p>'+n+'. '+esc(q)+'</p><input type="text" name="'+id+'" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="fb" style="display:none"></div></div>'}
+function wr(id,n,q,rows){return '<div class="q" id="'+id+'"><p>'+n+'. '+esc(q)+'</p><textarea name="'+id+'" rows="'+rows+'"></textarea><div class="fb" style="display:none"></div></div>'}
+html+=sec("1 CHOOSE THE CORRECT ANSWER FROM A, B, C OR D","40 MARKS");
+for(var i=0;i<P1.length;i++)html+=mcq("p1_"+i,i+1,P1[i][0],P1[i][1]);
+html+=sec("2 READING AND WORD MEANING","6 MARKS")+'<div class="note">A. Find ONE word or phrase from the passage for each meaning.</div><div class="passage">The curator had to conserve several brittle documents and verify their provenance. A retailer offered a discount on reproduction souvenirs, but some advertisements were misleading. A careful comparison of prices helped visitors avoid impulse purchases and choose an authentic local craft.</div>';
+for(i=0;i<P2.length;i++)html+=sa("p2_"+i,i+1,P2[i][0]);
+html+=sec("3 MAIN READING PASSAGE | Read carefully","")+'<div class="passage"><p>When a newly restored museum opened beside a busy shopping street, its team faced a difficult decision. A company offered to fund the next exhibition if its logo appeared on every display. The money could improve access, but some historians worried that commercial messages might overshadow the objects. To examine the proposal, students interviewed visitors and local craftspeople. They discovered that shoppers often assumed expensive souvenirs were more authentic, even when inexpensive pieces came directly from local workshops.</p><p>The museum therefore organised a small experiment. Half the souvenir labels showed a famous brand; the others described the maker, materials and origin without naming a company. Several visitors admitted that the brand had influenced their first judgment. After they learned the objects\' provenance, however, many changed their minds. The director called the change a reassessment - a careful decision made after considering new evidence. The museum accepted limited funding but refused advertisements beside historical displays. It also published the reasons for its choice. The students concluded that heritage and commerce could coexist only when truthful information came before the desire to sell.</p></div>';
+html+=sec("4 READING COMPREHENSION","22 MARKS")+'<div class="note"><b>A. Choose the correct answer.</b> (8 marks)</div>';
+for(i=0;i<P4A.length;i++)html+=mcq("p4a_"+i,i+1,P4A[i][0],P4A[i][1]);
+html+='<div class="note"><b>B. Answer with a judgment, a reason and evidence.</b> (10 marks, marked by Mr Ali)</div>';
+for(i=0;i<P4B.length;i++)html+=wr("p4b_"+i,i+1,P4B[i][0],5);
+html+='<div class="note"><b>C. True or False? Justify each answer.</b> (4 marks: 1 for each True/False, 1 for each justification marked by Mr Ali)</div>';
+for(i=0;i<P4C.length;i++)html+='<div class="q" id="p4c_'+i+'"><p>'+(i+1)+'. '+esc(P4C[i][0])+'</p><label><input type="radio" name="p4c_'+i+'" value="0">TRUE</label><label><input type="radio" name="p4c_'+i+'" value="1">FALSE</label><textarea name="p4cj_'+i+'" rows="3" placeholder="Justification"></textarea><div class="fb" style="display:none"></div></div>';
+html+=sec("5 TRANSLATION","8 MARKS")+'<div class="note"><b>A. Translate into Arabic.</b> (4 marks, marked by Mr Ali)</div><div class="passage">'+esc(P5A_EN)+'</div>'+wr("p5a",1,"Your Arabic translation",5)+'<div class="note"><b>B. Choose the best English translation.</b> (4 marks)</div><div class="ar">'+P5B_AR+'</div>'+mcq("p5b",1,"Best English translation",P5B);
+html+=sec("6 COMPLETE WITH THE CORRECT WORD FORM","4 MARKS");
+for(i=0;i<P6.length;i++)html+=sa("p6_"+i,i+1,P6[i][0]);
+html+=sec("7 STORY QUESTIONS | The Lost World","12 MARKS (marked by Mr Ali)");
+for(i=0;i<P7.length;i++)html+=wr("p7_"+i,i+1,P7[i][0],5);
+html+=sec("8 WRITING | Discursive essay","8 MARKS (marked by Mr Ali)")+wr("p8","","Writing task: "+P8_TASK,12);
+document.getElementById("exam").innerHTML=html;
+
+function norm(s){return s.toLowerCase().replace(/[.,;:!?]/g," ").replace(/\s+/g," ").trim()}
+function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?parseInt(r.value):-1}
+function show(id,cls,msg){var d=document.getElementById(id);d.className="q "+cls;var f=d.querySelector(".fb");f.style.display="block";f.innerHTML=msg;}
+function lock(){var e=document.querySelectorAll("#exam input,#exam textarea");for(var i=0;i<e.length;i++)e[i].disabled=true}
+var done=false;
+function grade(){
+ if(done)return;
+ var name=document.getElementById("sname").value.trim();
+ if(!name){alert("Please write your name first.");document.getElementById("sname").focus();window.scrollTo(0,0);return}
+ var unans=0;
+ var s=0,wrong=[];
+ function mc(id,label,opts,ans,pts){var v=val(id);var ok=v===ans;
+  if(ok)s+=pts;else wrong.push(label);
+  show(id,ok?"ok":"bad",(ok?'<b class="g">Correct</b> (+'+pts+')':'<b class="r">Wrong</b> (0/'+pts+')')+(v>=0?" - your answer: "+L[v]+". "+esc(opts[v]):" - no answer")+(ok?"":"<br>Correct answer: <b>"+L[ans]+". "+esc(opts[ans])+"</b>"));}
+ for(var i=0;i<P1.length;i++)mc("p1_"+i,"Part 1 - Q"+(i+1),P1[i][1],P1[i][2],2);
+ function sat(id,label,list,pts,items){var el=document.querySelector('input[name="'+id+'"]');var a=norm(el.value);var ok=false;
+  for(var k=0;k<list.length;k++)if(a===norm(list[k]))ok=true;
+  if(ok)s+=pts;else wrong.push(label);
+  show(id,ok?"ok":"bad",(ok?'<b class="g">Correct</b> (+'+pts+')':'<b class="r">Wrong</b> (0/'+pts+')')+(a?" - your answer: "+esc(el.value):" - no answer")+(ok?"":"<br>Correct answer: <b>"+esc(list[0])+"</b>"));}
+ for(i=0;i<P2.length;i++)sat("p2_"+i,"Part 2 - Q"+(i+1),P2[i][1],1);
+ for(i=0;i<P4A.length;i++)mc("p4a_"+i,"Part 4A - Q"+(i+1),P4A[i][1],P4A[i][2],2);
+ for(i=0;i<P4C.length;i++){var v=val("p4c_"+i),ok=v===P4C[i][1];if(ok)s+=1;else wrong.push("Part 4C - Q"+(i+1));
+  var j=document.querySelector('textarea[name="p4cj_'+i+'"]').value.trim();
+  show("p4c_"+i,ok?"ok":"bad",(ok?'<b class="g">True/False correct</b> (+1)':'<b class="r">True/False wrong</b> (0/1)')+(v>=0?" - your answer: "+(v?"FALSE":"TRUE"):" - no answer")+(ok?"":"<br>Correct answer: <b>"+(P4C[i][1]?"FALSE":"TRUE")+"</b>")+'<br><b>Model justification</b> (marked by Mr Ali): '+esc(P4C[i][2])+(j?'<br>Your justification: '+esc(j):''));}
+ mc("p5b","Part 5B",P5B,0,4);
+ for(i=0;i<P6.length;i++)sat("p6_"+i,"Part 6 - Q"+(i+1),P6[i][1],1);
+ function model(id,m){var d=document.getElementById(id);d.className="q man";var f=d.querySelector(".fb");f.style.display="block";f.innerHTML='<b>Model answer</b> (compare with yours; Mr Ali marks this question):<br>'+esc(m).replace(/\n/g,"<br>");}
+ for(i=0;i<P4B.length;i++)model("p4b_"+i,P4B[i][1]);
+ model("p5a",P5A_AR);
+ for(i=0;i<P7.length;i++)model("p7_"+i,P7[i][1]);
+ model("p8","Suggested model essay:\n"+P8_MODEL);
+ lock();done=true;
+ var pct=Math.round(s/AUTO_TOTAL*100);
+ var msg="Name: "+name+"\nTest on Units 3-4 - Model 3\nScore (auto-marked part): "+s+" / "+AUTO_TOTAL+"\nWritten questions (36 marks): I will send them to you for marking";
+ var url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+ var r=document.getElementById("result");r.style.display="block";
+ r.innerHTML='<div>'+esc(name)+'</div><div class="big">'+s+' / '+AUTO_TOTAL+'</div><div>Auto-marked part ('+pct+'%). The 36 written marks are marked by Mr Ali.</div>'+
+  (wrong.length?'<p style="text-align:left"><b>Mistakes ('+wrong.length+'):</b> '+wrong.join(" | ")+'<br>Scroll up: wrong answers are in red with the correct answer under each one.</p>':'<p>No mistakes in the auto-marked part. Well done!</p>')+
+  '<a class="wa" href="'+url+'" target="_blank" rel="noopener">Send my result to Mr Ali on WhatsApp</a><div style="font-size:13px">WhatsApp opens with your name and score already written. Press Send.</div>';
+ r.scrollIntoView({behavior:"smooth"});
+}
+</script></body></html>
